@@ -1,3 +1,6 @@
 build/
 *.o
 *.d
+
+# walker 运行时生成的目录表数据（验收报告 artifacts/reports 仍入库）
+artifacts/store/
