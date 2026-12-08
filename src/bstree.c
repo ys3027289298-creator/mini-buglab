@@ -1,9 +1,11 @@
 #include "bstree.h"
 
 void bst_insert(node_t **root, node_t *n) {
-    if (!*root) { n->l = n->r = 0; *root = n; return; }
-    if (n->key < (*root)->key) bst_insert(&(*root)->l, n);
-    else bst_insert(&(*root)->r, n);
+    n->l = n->r = 0;
+    if (!*root) { *root = n; return; }
+    node_t **pp = root;
+    while (*pp) pp = n->key < (*pp)->key ? &(*pp)->l : &(*pp)->r;
+    *pp = n;
 }
 
 node_t *bst_find(node_t *root, int key) {
@@ -14,20 +16,30 @@ node_t *bst_find(node_t *root, int key) {
     return 0;
 }
 
-/* 删除：找到节点，把它的右孩子提上来，但没处理右孩子自己有左子树的情况 */
+/* 删除：被删节点有两棵子树时，用右子树的最小节点（中序后继）顶替。
+ * 后继没有左子树，从右子树摘掉它时只挪它自己的右子树，
+ * 再把被删节点的左右两棵子树整体挂到后继上，键一个不少。
+ * 单次删除只沿一条根到叶的路径走，不复制、不重建子树。 */
 int bst_erase(node_t **root, int key) {
     node_t **pp = root;
-    while (*pp) {
-        if (key == (*pp)->key) break;
+    while (*pp && (*pp)->key != key)
         pp = key < (*pp)->key ? &(*pp)->l : &(*pp)->r;
-    }
-    if (!*pp) return 0;
     node_t *victim = *pp;
-    if (victim->l && victim->r) {
-        /* 两个子树：用右孩子顶替，右孩子的左子树被直接丢掉 */
-        *pp = victim->r;
+    if (!victim) return 0;
+
+    if (!victim->l) {
+        *pp = victim->r;                 /* 只有右子树（或叶子） */
+    } else if (!victim->r) {
+        *pp = victim->l;                 /* 只有左子树 */
     } else {
-        *pp = victim->l ? victim->l : victim->r;
+        node_t **sp = &victim->r;
+        while ((*sp)->l) sp = &(*sp)->l; /* 右子树的最小节点 */
+        node_t *succ = *sp;
+        *sp = succ->r;                   /* 摘掉后继，保留它的右子树 */
+        succ->l = victim->l;             /* 两棵子树重新挂齐 */
+        succ->r = victim->r;
+        *pp = succ;
     }
-    return 1; /* 没有 free，也没有把 victim 的孩子挂回来 */
+    victim->l = victim->r = 0;
+    return 1;
 }
