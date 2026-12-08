@@ -1,5 +1,6 @@
 CC ?= gcc
 BASE ?= -std=c11 -Wall -Wextra -Iinclude -g -MMD
+OPT ?= -O2
 MODE ?= plain
 ifeq ($(MODE),asan)
 SAN := -fsanitize=address,undefined -fno-omit-frame-pointer
@@ -8,7 +9,7 @@ SAN := -fsanitize=thread
 else
 SAN :=
 endif
-CFLAGS := $(BASE) $(SAN)
+CFLAGS := $(BASE) $(OPT) $(SAN)
 LDFLAGS := $(SAN)
 
 SRCS := $(wildcard src/*.c)
