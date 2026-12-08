@@ -29,9 +29,15 @@ build/$(MODE)/test_%: tests/test_%.c $(OBJS) | build/$(MODE)
 run: all
 	@for t in $(TESTS); do echo "== $$t"; ./$$t; echo "exit=$$?"; done
 
+# ---- strpool 字符串池：四道门独立验收（逐串核对 / 150ns / 万串2ms / 符号表1KiB）----
+# 脚本自行用 -O2 构建计时二进制、用 ASan+UBSan 构建正确性二进制、用 nm -S 量池符号，
+# 记录写到 artifacts/acceptance/，JSON 账本与分段报告写到 artifacts/reports/。
+strpool-accept:
+	bash acceptance/run_acceptance.sh
+
 clean:
 	rm -rf build
 
 -include $(wildcard build/*/*.d)
 
-.PHONY: all run clean
+.PHONY: all run clean strpool-accept
