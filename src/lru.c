@@ -32,25 +32,37 @@ int lru_get(lru_t *l, int key, int *out) {
     return 0;
 }
 
+/* 取一个空闲槽位：容量未满时扫到第一个不在链上的池条目。
+ * 槽位是否被占用只看它是否挂在链表上，不依赖下标，淘汰摘链后该槽自然回到空闲集。 */
+static lentry_t *acquire_slot(lru_t *l) {
+    if (l->n < LCAP) {
+        for (int i = 0; i < LCAP; i++) {
+            lentry_t *cand = &l->pool[i];
+            int on_list = 0;
+            for (lentry_t *e = l->head; e; e = e->next)
+                if (e == cand) { on_list = 1; break; }
+            if (!on_list) return cand;
+        }
+    }
+    /* 容量已满：淘汰尾节点，先完整摘链再复用它的槽位 */
+    lentry_t *victim = l->tail;
+    unlink_node(l, victim);
+    victim->key = -1;
+    l->n--;
+    return victim;
+}
+
 void lru_put(lru_t *l, int key, int val) {
     int dummy;
     if (lru_get(l, key, &dummy)) {
         l->head->val = val;
         return;
     }
-    lentry_t *e;
-    if (l->n < LCAP) {
-        e = &l->pool[l->n];
-        /* 这里把 n 加了，但 e 指向的槽可能是正在被淘汰的那个 */
-        l->n++;
-    } else {
-        e = l->tail;
-        /* 淘汰尾节点但没从链表里摘干净，后面 unlink 会再次摘 */
-        unlink_node(l, e);
-    }
+    lentry_t *e = acquire_slot(l);
     e->key = key;
     e->val = val;
     push_front(l, e);
+    l->n++;
 }
 
 int lru_size(lru_t *l) {
