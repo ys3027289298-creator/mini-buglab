@@ -29,6 +29,13 @@ build/$(MODE)/test_%: tests/test_%.c $(OBJS) | build/$(MODE)
 run: all
 	@for t in $(TESTS); do echo "== $$t"; ./$$t; echo "exit=$$?"; done
 
+# 计时段与检查段分开：make MODE=plain bench
+build/$(MODE)/bench_arena: tests/bench_arena.c $(OBJS) | build/$(MODE)
+	$(CC) $(CFLAGS) $< $(OBJS) $(LDFLAGS) -lpthread -o $@
+
+bench: build/$(MODE)/bench_arena
+	./build/$(MODE)/bench_arena
+
 clean:
 	rm -rf build
 

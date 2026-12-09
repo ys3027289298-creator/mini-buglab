@@ -1,6 +1,7 @@
 #include <stddef.h>
 
-/* 简单分配器：按顺序切一块大内存。 */
+/* 简单分配器：按顺序切一块调用方提供的内存。
+ * 返回地址按请求尺寸的自然对齐（4/8/16）补齐，池满返回 NULL。 */
 typedef struct {
     unsigned char *base;
     size_t cap;
