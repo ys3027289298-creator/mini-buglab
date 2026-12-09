@@ -1,0 +1,14 @@
+stress path=onepass(O(n) single scan) segments=100 rounds=200000 (segment-copies=20000000)
+checkpoint rounds vmrss_kb delta_kb
+baseline_kb=1812
+1 20000 1812 0
+2 40000 1812 0
+3 60000 1812 0
+4 80000 1812 0
+5 100000 1812 0
+6 120000 1812 0
+7 140000 1812 0
+8 160000 1812 0
+9 180000 1812 0
+10 200000 1812 0
+stress_result rounds=200000 elapsed_ms=671.161 per_round_us=3.3558 baseline_kb=1812 final_kb=1812 delta_kb=0 verdict=PASS_FLAT checksum=3153915974220374549

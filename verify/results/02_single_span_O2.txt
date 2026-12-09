@@ -1,0 +1,2 @@
+single path=span(O(n^2) per-index) segments=100 text_bytes=1845 samples=1000
+single_us min=27.671 p50=28.981 mean=30.337 p95=36.120 p99=54.052 max=105.803 checksum=3153915974220374549

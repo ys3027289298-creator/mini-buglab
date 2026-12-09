@@ -1,0 +1,23 @@
+mkdir -p build/asan
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/arena.c -o build/asan/arena.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/bitset.c -o build/asan/bitset.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/bstree.c -o build/asan/bstree.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/bufpool.c -o build/asan/bufpool.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/compressor.c -o build/asan/compressor.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/counter.c -o build/asan/counter.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/framer.c -o build/asan/framer.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/hashtab.c -o build/asan/hashtab.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/hashtab2.c -o build/asan/hashtab2.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/lru.c -o build/asan/lru.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/matrix.c -o build/asan/matrix.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/merger.c -o build/asan/merger.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/queue2.c -o build/asan/queue2.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/refcnt.c -o build/asan/refcnt.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/ringq.c -o build/asan/ringq.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/sorter.c -o build/asan/sorter.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/splitter.c -o build/asan/splitter.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/strpool.c -o build/asan/strpool.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/tracker.c -o build/asan/tracker.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer -c src/walker.c -o build/asan/walker.o
+cc -std=c11 -Wall -Wextra -Iinclude -g -MMD -fsanitize=address,undefined -fno-omit-frame-pointer tests/test_splitter.c build/asan/arena.o build/asan/bitset.o build/asan/bstree.o build/asan/bufpool.o build/asan/compressor.o build/asan/counter.o build/asan/framer.o build/asan/hashtab.o build/asan/hashtab2.o build/asan/lru.o build/asan/matrix.o build/asan/merger.o build/asan/queue2.o build/asan/refcnt.o build/asan/ringq.o build/asan/sorter.o build/asan/splitter.o build/asan/strpool.o build/asan/tracker.o build/asan/walker.o -fsanitize=address,undefined -fno-omit-frame-pointer -lpthread -o build/asan/test_splitter
+rm build/asan/matrix.o build/asan/tracker.o build/asan/bitset.o build/asan/queue2.o build/asan/lru.o build/asan/arena.o build/asan/splitter.o build/asan/ringq.o build/asan/bstree.o build/asan/merger.o build/asan/counter.o build/asan/bufpool.o build/asan/sorter.o build/asan/hashtab2.o build/asan/refcnt.o build/asan/compressor.o build/asan/framer.o build/asan/strpool.o build/asan/hashtab.o build/asan/walker.o

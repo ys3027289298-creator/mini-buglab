@@ -1,0 +1,21 @@
+batch[0] path=onepass(O(n) single scan) rounds=10000 total_ms=19.590 per_round_us=1.9590
+batch[1] path=onepass(O(n) single scan) rounds=10000 total_ms=18.436 per_round_us=1.8436
+batch[2] path=onepass(O(n) single scan) rounds=10000 total_ms=20.151 per_round_us=2.0151
+batch[3] path=onepass(O(n) single scan) rounds=10000 total_ms=20.584 per_round_us=2.0584
+batch[4] path=onepass(O(n) single scan) rounds=10000 total_ms=20.174 per_round_us=2.0174
+batch[5] path=onepass(O(n) single scan) rounds=10000 total_ms=21.514 per_round_us=2.1514
+batch[6] path=onepass(O(n) single scan) rounds=10000 total_ms=20.431 per_round_us=2.0431
+batch[7] path=onepass(O(n) single scan) rounds=10000 total_ms=18.595 per_round_us=1.8595
+batch[8] path=onepass(O(n) single scan) rounds=10000 total_ms=18.262 per_round_us=1.8262
+batch[9] path=onepass(O(n) single scan) rounds=10000 total_ms=18.607 per_round_us=1.8607
+batch[10] path=onepass(O(n) single scan) rounds=10000 total_ms=17.992 per_round_us=1.7992
+batch[11] path=onepass(O(n) single scan) rounds=10000 total_ms=18.356 per_round_us=1.8356
+batch[12] path=onepass(O(n) single scan) rounds=10000 total_ms=18.057 per_round_us=1.8057
+batch[13] path=onepass(O(n) single scan) rounds=10000 total_ms=19.876 per_round_us=1.9876
+batch[14] path=onepass(O(n) single scan) rounds=10000 total_ms=18.032 per_round_us=1.8032
+batch[15] path=onepass(O(n) single scan) rounds=10000 total_ms=18.069 per_round_us=1.8069
+batch[16] path=onepass(O(n) single scan) rounds=10000 total_ms=18.071 per_round_us=1.8071
+batch[17] path=onepass(O(n) single scan) rounds=10000 total_ms=18.595 per_round_us=1.8595
+batch[18] path=onepass(O(n) single scan) rounds=10000 total_ms=21.191 per_round_us=2.1191
+batch[19] path=onepass(O(n) single scan) rounds=10000 total_ms=18.111 per_round_us=1.8111
+batch_summary path=onepass(O(n) single scan) batches=20 rounds_per_batch=10000 amort_mean_us=1.9135 amort_median_us=1.8595 amort_min_us=1.7992 amort_max_us=2.1514 all_batches_total_ms=382.693 checksum=3153915974220374549

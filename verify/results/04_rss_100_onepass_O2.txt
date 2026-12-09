@@ -1,0 +1,14 @@
+rss path=onepass(O(n) single scan) preset=100 segments=100 rounds=10
+round vmrss_kb delta_kb
+baseline_vmrss_kb=1744
+1 1744 0
+2 1744 0
+3 1744 0
+4 1744 0
+5 1744 0
+6 1744 0
+7 1744 0
+8 1744 0
+9 1744 0
+10 1744 0
+rss_result baseline_kb=1744 final_kb=1744 delta_kb=0 all_rounds_return_to_baseline=yes verdict=PASS_DELTA_ZERO

@@ -1,0 +1,2 @@
+batch[0] path=onepass(O(n) single scan) rounds=10000 total_ms=232.728 per_round_us=23.2728
+batch_summary path=onepass(O(n) single scan) batches=1 rounds_per_batch=10000 amort_mean_us=23.2728 amort_median_us=23.2728 amort_min_us=23.2728 amort_max_us=23.2728 all_batches_total_ms=232.728 checksum=3153915974220374549

@@ -1,0 +1,7 @@
+splitter: n=5
+splitter: [0] 'alpha' (5)
+splitter: [1] 'beta' (4)
+splitter: [2] '' (0)
+splitter: [3] 'gamma' (5)
+splitter: [4] 'delta' (5)
+splitter: done

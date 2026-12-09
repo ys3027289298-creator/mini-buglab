@@ -22,3 +22,22 @@ int split_span(const char *s, char sep, int i, size_t *from, size_t *to) {
         }
     }
 }
+
+int split_spans(const char *s, char sep, size_t *from, size_t *to, int cap) {
+    if (!s || cap < 0) return 0;
+    int n = 0;
+    size_t start = 0;
+    for (size_t k = 0;; k++) {
+        char c = s[k];
+        if (c == sep || c == '\0') {
+            if (n < cap) {
+                from[n] = start;
+                to[n] = k;
+            }
+            n++;
+            if (c == '\0') break;
+            start = k + 1;
+        }
+    }
+    return n;
+}

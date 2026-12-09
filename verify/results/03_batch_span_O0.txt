@@ -1,0 +1,11 @@
+batch[0] path=span(O(n^2) per-index) rounds=10000 total_ms=515.393 per_round_us=51.5393
+batch[1] path=span(O(n^2) per-index) rounds=10000 total_ms=514.137 per_round_us=51.4137
+batch[2] path=span(O(n^2) per-index) rounds=10000 total_ms=510.612 per_round_us=51.0612
+batch[3] path=span(O(n^2) per-index) rounds=10000 total_ms=510.806 per_round_us=51.0806
+batch[4] path=span(O(n^2) per-index) rounds=10000 total_ms=513.816 per_round_us=51.3816
+batch[5] path=span(O(n^2) per-index) rounds=10000 total_ms=520.379 per_round_us=52.0379
+batch[6] path=span(O(n^2) per-index) rounds=10000 total_ms=503.739 per_round_us=50.3739
+batch[7] path=span(O(n^2) per-index) rounds=10000 total_ms=500.845 per_round_us=50.0845
+batch[8] path=span(O(n^2) per-index) rounds=10000 total_ms=511.725 per_round_us=51.1725
+batch[9] path=span(O(n^2) per-index) rounds=10000 total_ms=514.531 per_round_us=51.4531
+batch_summary path=span(O(n^2) per-index) batches=10 rounds_per_batch=10000 amort_mean_us=51.1598 amort_median_us=51.3816 amort_min_us=50.0845 amort_max_us=52.0379 all_batches_total_ms=5115.982 checksum=3153915974220374549

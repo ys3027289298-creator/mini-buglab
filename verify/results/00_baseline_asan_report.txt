@@ -1,0 +1,12 @@
+
+=================================================================
+==188928==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 23 byte(s) in 4 object(s) allocated from:
+    #0 0x7819d26fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x60bdc892c746 in main /home/ys/feedback/uidreczz28j4DbvjekK/verify/build/baseline_head/test_splitter_old.c:15
+    #2 0x7819d1a2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #3 0x7819d1a2a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x60bdc892c2e4 in _start (/home/ys/feedback/uidreczz28j4DbvjekK/verify/build/baseline_head/test_old_asan+0x22e4) (BuildId: 6fbb69cf2ee6a7eab22eea61f6cc1a4c5e4d4dfc)
+
+SUMMARY: AddressSanitizer: 23 byte(s) leaked in 4 allocation(s).

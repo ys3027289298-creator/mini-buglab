@@ -1,0 +1,4 @@
+1-leak-report	PASS	LSan 退出报告泄漏字节数	=0 bytes	0 bytes / 0 alloc / exit 0
+2-single-100seg	PASS	单轮(切100段+拷贝+释放)中位耗时	<=30us (权衡上限35)	O0 p50=3.330us p99=4.270us; O2 p50=1.740us
+3-batch-x10000	PASS	批量样本摊到每轮(100段)	<=12us/轮	O0 median=3.3396us mean=3.3728us worstBatch=4.0239us; O2 median=1.8595us
+4-rss-10rounds	PASS	十轮后 VmRSS 前后采样差	delta = 0 kB	base=1744kB final=1744kB delta=0kB; 10/10 轮回基线

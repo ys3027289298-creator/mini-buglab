@@ -1,0 +1,2 @@
+single path=onepass(O(n) single scan) segments=100 text_bytes=1845 samples=2000
+single_us min=1.710 p50=1.740 mean=1.811 p95=1.830 p99=2.790 max=28.670 checksum=3153915974220374549

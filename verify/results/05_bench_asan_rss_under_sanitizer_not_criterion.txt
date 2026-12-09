@@ -1,0 +1,14 @@
+rss path=onepass(O(n) single scan) preset=100 segments=100 rounds=10
+round vmrss_kb delta_kb
+baseline_vmrss_kb=7976
+1 8020 44
+2 8048 72
+3 8068 92
+4 8092 116
+5 8108 132
+6 8132 156
+7 8152 176
+8 8172 196
+9 8188 212
+10 8216 240
+rss_result baseline_kb=7976 final_kb=8216 delta_kb=240 all_rounds_return_to_baseline=no verdict=FAIL_GROWTH

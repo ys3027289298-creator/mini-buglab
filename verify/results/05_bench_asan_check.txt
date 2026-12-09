@@ -1,0 +1,8 @@
+check text_bytes=1845 count=100 spans=100 (expect 100/100)
+check seg[0] span=[0,6) len=6 'seg000'
+check seg[1] span=[7,20) len=13 'seg001bcdefgh'
+check seg[2] span=[21,41) len=20 'seg002cdefghijklmnop'
+check seg[98] span=[1797,1817) len=20 'seg098uvwxyzabcdefgh'
+check seg[99] span=[1818,1845) len=27 'seg099vwxyzabcdefghijklmnop'
+check demo count=5 spans=5 (expect 5/5)
+check OK
