@@ -2,9 +2,9 @@
 
 #include <string.h>
 
-/* 最坏情况是每个字节都不重复，每个输入字节占一对，共 2n */
+/* 最坏情况是每个字节都不重复，每个输入字节占一对，共 2n，界必须覆盖它 */
 size_t comp_bound(size_t n) {
-    return n * 2 - 1;
+    return n * 2;
 }
 
 size_t comp_run(const unsigned char *in, size_t n, unsigned char *out, size_t cap) {
